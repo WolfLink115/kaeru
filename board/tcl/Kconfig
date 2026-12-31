@@ -1,0 +1,3 @@
+config TCL_GFLIP6_TF
+    bool "Support TCL Flip 2 (diagnostic key selection)"
+    default n
