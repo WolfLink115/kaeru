@@ -10,12 +10,6 @@ void board_early_init(void)
     printf("TCL Flip 2: board early init\n");
 }
 
-/* Keep ordinary stock fastboot behavior. No new generic OEM commands. */
-void common_early_init(void)
-{
-    printf("TCL Flip 2: diagnostic board support only\n");
-}
-
 void board_late_init(void)
 {
     bootmode_t mode = get_bootmode();

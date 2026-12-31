@@ -8,7 +8,8 @@ mapping was corrected using LK disassembly and exact stock DTBO:
 volume up 17, volume down 0, power 8. Board selects only a single
 volume key from normal boot; both/neither keys and any already-selected
 non-normal mode preserve stock choice. Board logs diagnostics and
-does not register new generic OEM commands. No warning suppression,
+uses upstream common initialization, including the standard version
+variable and OEM version command. No warning suppression,
 verification-policy change, lock-state spoof, certificate bypass,
 raw-memory commands, storage extensions, or secret access enabled.
 
@@ -49,3 +50,11 @@ Detailed local evidence:
 - research/kernel/kaeru-full-compile-only/PACKAGING-PREFLIGHT.md
 
 The guarded diagnostic branch t408dl-diagnostic-offline remains intact.
+
+Version exposure is left to ordinary upstream common initialization.
+Follow-up detached ELF link checked the weak upstream common_early_init
+symbol calling fastboot_publish then fastboot_register_commands. Exactly
+one 12-byte built-in command table entry remains, oem kaeru-version;
+branding is enabled. Optional memory, fetch, environment, storage,
+and spoof commands remain absent. Repeated 444 mocked key cases passed.
+No firmware image was generated.
